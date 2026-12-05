@@ -12,12 +12,12 @@ for instruction in data:
     index = waypoints.index(instruction)
     distance += index
     waypoints.rotate(-index)
-    if index == 0:
+    if index == 0:  # account for jump to next waypoint of same color
         distance += len(waypoints)
 print(f'Part 1: {distance}')
 
 # not all waypoint colors might be present in the instructions
-waypoints = deque(list('roygbv'))
+waypoints = deque(list('roygbv'))  # Reset to original start point r
 unique_waypoints = set(data)
 if 'r' in unique_waypoints:
     unique_waypoints.remove('r')  # skip the starting position r
