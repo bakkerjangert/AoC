@@ -67,7 +67,7 @@ next_numbers = ['0',]
 all_numbers = set()
 display = ['0',]
 
-while len(next_numbers) > 0:
+while next_numbers:
     display[0] = next_numbers.pop(0)
     all_numbers.add(display[0])
     for b in buttons.keys():
